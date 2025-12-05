@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sauquoit Valley Health Insurance Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        margin: 40px;
+    }
+    h1 {
+        color: #b40000;
+        text-align: center;
+    }
+    .container {
+        max-width: 600px;
+        margin: auto;
+        padding: 20px;
+        border: 3px solid #000000;
+        border-radius: 10px;
+        background: #f5f5f5;
+    }
+    label {
+        font-weight: bold;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0 20px 0;
+    }
+    button {
+        width: 100%;
+        padding: 15px;
+        background: #b40000;
+        color: white;
+        font-size: 18px;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #7d0000;
+    }
+    .results {
+        margin-top: 20px;
+        padding: 15px;
+        border: 2px solid #b40000;
+        background: #ffffff;
+    }
+</style>
+</head>
+<body>
+
+<h1>Sauquoit Valley Health Insurance Calculator</h1>
+
+<div class="container">
+    <label>PCP Visits per Year:</label>
+    <input id="pcp" type="number" value="0">
+
+    <label>Specialist Visits per Year:</label>
+    <input id="spec" type="number" value="0">
+
+    <label>Urgent Care Visits per Year:</label>
+    <input id="urgent" type="number" value="0">
+
+    <label>ER Visits per Year:</label>
+    <input id="er" type="number" value="0">
+
+    <label>Inpatient Hospital Admissions per Year:</label>
+    <input id="inpatient" type="number" value="0">
+
+    <label>Outpatient Surgeries per Year:</label>
+    <input id="outpatient" type="number" value="0">
+
+    <label>Rx Tier 1 per Year:</label>
+    <input id="rx1" type="number" value="0">
+
+    <label>Rx Tier 2 per Year:</label>
+    <input id="rx2" type="number" value="0">
+
+    <label>Rx Tier 3 per Year:</label>
+    <input id="rx3" type="number" value="0">
+
+    <button onclick="calculate()">Calculate Costs</button>
+
+    <div class="results" id="results"></div>
+</div>
+
+<script>
+function calculate() {
+    const pcp = Number(document.getElementById("pcp").value);
+    const spec = Number(document.getElementById("spec").value);
+    const urgent = Number(document.getElementById("urgent").value);
+    const er = Number(document.getElementById("er").value);
+    const inpatient = Number(document.getElementById("inpatient").value);
+    const outpatient = Number(document.getElementById("outpatient").value);
+    const rx1 = Number(document.getElementById("rx1").value);
+    const rx2 = Number(document.getElementById("rx2").value);
+    const rx3 = Number(document.getElementById("rx3").value);
+
+    const np_premium = 1383.84;
+    const np_cost = 
+        (pcp * (25 - 10)) +
+        (spec * (40 - 20)) +
+        (urgent * (40 - 20)) +
+        (er * (300 - 150)) +
+        (inpatient * (500 - 300)) +
+        (outpatient * (300 - 150)) +
+        (rx1 * 10) +
+        (rx2 * 35) +
+        (rx3 * (70 - 25));
+    const new_total = np_premium + np_cost;
+
+    const old_premium = 1614.12;
+    const old_cost =
+        (pcp * 15) +
+        (spec * 15) +
+        (urgent * 0) +
+        (er * 0) +
+        (inpatient * 0) +
+        (outpatient * 0) +
+        (rx1 * 15) +
+        (rx2 * 30) +
+        (rx3 * 45);
+    const old_total = old_premium + old_cost;
+
+    const results = document.getElementById("results");
+    results.innerHTML = `
+        <h3>Results</h3>
+        <p><strong>New Platinum Plan Total:</strong> $${new_total.toFixed(2)}</p>
+        <p><strong>Old $15 PPO Plan Total:</strong> $${old_total.toFixed(2)}</p>
+        <p><strong>Savings:</strong> $${(old_total - new_total).toFixed(2)}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
